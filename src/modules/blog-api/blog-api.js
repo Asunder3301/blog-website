@@ -46,7 +46,7 @@ export default class BlogAPI {
 
   static async getUser(jwt) {
     try {
-      const response = await fetch("https://onrender.com/user", {
+      const response = await fetch("https://blog-api-nbd8.onrender.com/api/user", {
         method: "GET",
         headers: {
           Authorization: `Bearer ${jwt}`,
@@ -69,7 +69,7 @@ export default class BlogAPI {
   static async postComment(formData, postId, jwt) {
     try {
       // Config options obj
-      const response = await fetch(`https://onrender.com/api/post/${postId}`, {
+      const response = await fetch(`https://blog-api-nbd8.onrender.com/api/post/${postId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -94,7 +94,7 @@ export default class BlogAPI {
     try {
       // Config options obj
       const response = await fetch(
-        `https://onrender.com/api/comment/${commentId}`,
+        `https://blog-api-nbd8.onrender.com/api/comment/${commentId}`,
         {
           method: "PUT",
           headers: {
@@ -119,7 +119,7 @@ export default class BlogAPI {
 
   static async signup(formData) {
     try {
-      const response = await fetch("https://onrender.com/api/signup", {
+      const response = await fetch("https://blog-api-nbd8.onrender.com/api/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -141,7 +141,7 @@ export default class BlogAPI {
 
   static async login(formData) {
     try {
-      const response = await fetch("https://onrender.com/api/login", {
+      const response = await fetch("https://blog-api-nbd8.onrender.com/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
