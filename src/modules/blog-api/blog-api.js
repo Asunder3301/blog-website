@@ -116,4 +116,26 @@ export default class BlogAPI {
       throw new Error(err);
     }
   }
+
+  static async signup(formData) {
+    try {
+      const response = await fetch("https://onrender.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        // Parse JSON body to extract HTTP error/msg
+        const { errors } = await response.json();
+        return { errors };
+      }
+
+      return;
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
 }
