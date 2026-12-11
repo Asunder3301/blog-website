@@ -1,0 +1,80 @@
+// API_LINK: https://blog-api-nbd8.onrender.com
+import BlogAPI from "./blog-api";
+
+describe("Blog API | Get All Post", () => {
+  // Mock fetch API
+  beforeEach(() => {
+    global.fetch = jest.fn();
+  });
+
+  // Clean up mocks after test
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const successful_response = [
+    { id: 1, title: "Peaches", date: "01-20-2001" },
+    { id: 2, title: "web development", date: "02-12-2001" },
+    { id: 3, title: "Circles", date: "04-17-2001" },
+  ];
+
+  const unsuccessful_response = { errors: ["Data not found."] };
+
+  successful_response.forEach((res, index) => {
+    test(`Return ${res.id} filtered data`, async () => {
+      // Mock successful blog_api response
+      const mockResponse = [
+        { id: 1, author: "Sprinkles", title: "Peaches", date: "01-20-2001" },
+        {
+          id: 2,
+          author: "Asunder",
+          title: "web development",
+          date: "02-12-2001",
+        },
+        { id: 3, author: "JohnDoe123", title: "Circles", date: "04-17-2001" },
+      ];
+
+      // Config fetch to respond with mock response
+      global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => mockResponse,
+      });
+      const result = await BlogAPI.getAllPosts();
+
+      expect(result[index]).toMatchObject({
+        id: res.id,
+        title: res.title,
+        date: res.date,
+      });
+
+      // Verify fetch was called with the correct URL and options
+      expect(global.fetch).toHaveBeenCalledWith(
+        "https://blog-api-nbd8.onrender.com/api/post",
+        { method: "GET" }
+      );
+    });
+  });
+
+  test("Unsuccessful response", async () => {
+    // Mock unsuccessful blog_api response
+    const mockResponse = {
+      id: 1,
+      errors: ["Data not found."],
+    };
+
+    // Config fetch to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.getAllPosts();
+
+    expect(result).toMatchObject(unsuccessful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/post",
+      { method: "GET" }
+    );
+  });
+});
