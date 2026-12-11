@@ -119,7 +119,7 @@ export default class BlogAPI {
 
   static async signup(formData) {
     try {
-      const response = await fetch("https://onrender.com", {
+      const response = await fetch("https://onrender.com/api/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
