@@ -452,3 +452,84 @@ describe("Blog API | Log In", () => {
     );
   });
 });
+
+describe("Blog API | User Info", () => {
+  // Mock fetch API
+  beforeEach(() => {
+    global.fetch = jest.fn();
+  });
+
+  // Clean up mocks after test
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const jwt = "1234";
+
+  const successful_response = {
+    username: "JohnDoe123",
+    posts: [],
+    comments: [],
+  };
+
+  const unsuccessful_response = {
+    errors: ["Must be logged in to view this page."],
+  };
+
+  test("Successful response", async () => {
+    // Mock successful response
+    const mockResponse = {
+      id: 1,
+      username: "JohnDoe123",
+      password: "1234",
+      author: false,
+      posts: [],
+      comments: [],
+    };
+
+    // Config fetch to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.getUser(jwt);
+
+    expect(result).toMatchObject(successful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/user",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      }
+    );
+  });
+
+  test("Unsuccessful response", async () => {
+    // Mock unsuccessful response
+    const mockResponse = { errors: ["Must be logged in to view this page."] };
+
+    // Config fetch to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.getUser(jwt);
+
+    expect(result).toMatchObject(unsuccessful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/user",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      }
+    );
+  });
+});
