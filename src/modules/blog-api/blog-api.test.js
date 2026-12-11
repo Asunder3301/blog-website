@@ -63,7 +63,7 @@ describe("Blog API | Get All Post", () => {
 
     // Config fetch to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
     const result = await BlogAPI.getAllPosts();
@@ -152,7 +152,7 @@ describe("Blog API | Get A Post", () => {
 
     // Config fetch to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
 
@@ -215,7 +215,7 @@ describe("Blog API | Post a Comment", () => {
 
     // Config to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
     const result = await BlogAPI.postComment(formData, postId, jwt);
@@ -286,7 +286,7 @@ describe("Blog API | Update a Comment", () => {
 
     // Config to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
     const result = await BlogAPI.updateComment(formData, commentId, jwt);
@@ -427,7 +427,7 @@ describe("Blog API | Log In", () => {
 
     // Config fetch to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
     const result = await BlogAPI.login(formData);
@@ -510,7 +510,7 @@ describe("Blog API | User Info", () => {
 
     // Config fetch to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
     const result = await BlogAPI.getUser(jwt);
