@@ -78,3 +78,74 @@ describe("Blog API | Get All Post", () => {
     );
   });
 });
+
+describe("Blog API | Post a Comment", () => {
+  // Mock fetch API
+  beforeEach(() => {
+    global.fetch = jest.fn();
+  });
+
+  // Clean up mocks after test
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const formData = {
+    content: "This is a comment made on a post",
+  };
+
+  const postId = 1;
+
+  const jwt = 1234;
+
+  const unsuccessful_response = { errors: ["Must be logged in."] };
+
+  test("Successful response", async () => {
+    // Config to fetch api
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+    });
+    await BlogAPI.postComment(formData, postId, jwt);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      `https://blog-api-nbd8.onrender.com/api/comment/${postId}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+  });
+
+  test("Unsuccessful response", async () => {
+    // Mock unsuccessful blog_api response
+    const mockResponse = { errors: ["Must be logged in."] };
+
+    // Config to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.postComment(formData, postId, jwt);
+
+    // Error message will be returned in the same format as response
+    expect(result).toMatchObject(unsuccessful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      `https://blog-api-nbd8.onrender.com/api/comment/${postId}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+  });
+});
