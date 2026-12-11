@@ -378,3 +378,77 @@ describe("Blog API | Sign Up", () => {
     );
   });
 });
+
+describe("Blog API | Log In", () => {
+  // Mock fetch API
+  beforeEach(() => {
+    global.fetch = jest.fn();
+  });
+
+  // Clean up mocks after test
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const formData = {
+    username: "JohnDoe123",
+    password: "password123",
+  };
+
+  const successful_response = { accessToken: "1234" };
+
+  const unsuccessful_response = { errors: ["User not found."] };
+
+  test("Successful login", async () => {
+    // Mock successful response
+    const mockResponse = { accessToken: "1234", tokenType: "Bearer" };
+
+    // Config fetch to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.login(formData);
+
+    expect(result).toMatchObject(successful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+  });
+
+  test("Unsuccessful login", async () => {
+    // Mock unsuccessful response
+    const mockResponse = { errors: ["User not found."] };
+
+    // Config fetch to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.login(formData);
+
+    // Error message will be returned in the same format as response
+    expect(result).toMatchObject(unsuccessful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+  });
+});
