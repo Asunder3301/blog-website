@@ -47,10 +47,9 @@ describe("Blog API | Get All Post", () => {
         date: res.date,
       });
 
-      // Verify fetch was called with the correct URL and options
+      // Verify fetch was called with the correct URL
       expect(global.fetch).toHaveBeenCalledWith(
-        "https://blog-api-nbd8.onrender.com/api/post",
-        { method: "GET" }
+        "https://blog-api-nbd8.onrender.com/api/post"
       );
     });
   });
@@ -71,10 +70,9 @@ describe("Blog API | Get All Post", () => {
 
     expect(result).toMatchObject(unsuccessful_response);
 
-    // Verify fetch was called with the correct URL and options
+    // Verify fetch was called with the correct URL
     expect(global.fetch).toHaveBeenCalledWith(
-      "https://blog-api-nbd8.onrender.com/api/post",
-      { method: "GET" }
+      "https://blog-api-nbd8.onrender.com/api/post"
     );
   });
 });
@@ -141,8 +139,7 @@ describe("Blog API | Get A Post", () => {
 
     // Verify fetch was called with the correct URL and options
     expect(global.fetch).toHaveBeenCalledWith(
-      `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
-      { method: "GET" }
+      `https://blog-api-nbd8.onrender.com/api/post/${postId}`
     );
   });
 
@@ -165,8 +162,7 @@ describe("Blog API | Get A Post", () => {
 
     // Verify fetch was called with the correct URL and options
     expect(global.fetch).toHaveBeenCalledWith(
-      `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
-      { method: "GET" }
+      `https://blog-api-nbd8.onrender.com/api/post/${postId}`
     );
   });
 });
