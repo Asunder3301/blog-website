@@ -43,4 +43,26 @@ export default class BlogAPI {
       throw new Error(err);
     }
   }
+
+  static async getUser(jwt) {
+    try {
+      const response = await fetch("https://onrender.com/user", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      });
+
+      if (!response.ok) {
+        // Parse JSON body to extract HTTP error msg
+        const { errors } = await response.json();
+        return { errors };
+      }
+
+      const { username, posts, comments } = await response.json();
+      return { username, posts, comments };
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
 }
