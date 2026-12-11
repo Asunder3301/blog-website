@@ -138,4 +138,28 @@ export default class BlogAPI {
       throw new Error(err);
     }
   }
+
+  static async login(formData) {
+    try {
+      const response = await fetch("https://onrender.com/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        // Parse JSON body to extract HTTP error/msg
+        const { errors } = await response.json();
+        return { errors };
+      }
+
+      // Filter response and return token
+      const { accessToken } = await response.json();
+      return { accessToken };
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
 }
