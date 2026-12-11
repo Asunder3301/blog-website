@@ -22,4 +22,25 @@ export default class BlogAPI {
       throw new Error(err);
     }
   }
+
+  static async getPost(postId) {
+    try {
+      const response = await fetch(
+        `https://blog-api-nbd8.onrender.com/api/post/${postId}`
+      );
+
+      if (!response.ok) {
+        // Parse JSON body to extract HTTP error msg
+        const { errors } = await response.json();
+        return { errors };
+      }
+
+      // Filter single post object
+      const { status, id, author, date, title, content, comments } =
+        await response.json();
+      return { status, id, author, date, title, content, comments };
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
 }
