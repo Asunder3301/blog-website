@@ -312,3 +312,69 @@ describe("Blog API | Update a Comment", () => {
     );
   });
 });
+
+describe("Blog API | Sign Up", () => {
+  // Mock fetch API
+  beforeEach(() => {
+    global.fetch = jest.fn();
+  });
+
+  // Clean up mocks after test
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const formData = {
+    username: "JohnDoe123",
+    password: "password123",
+  };
+
+  const unsuccessful_response = { errors: ["Username already exist."] };
+
+  test("Successful signup", async () => {
+    // Config to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+    });
+    await BlogAPI.signup(formData);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/signup",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+  });
+
+  test("Unsuccessful signup", async () => {
+    // Mock unsuccessful blog_api response
+    const mockResponse = { errors: ["Username already exist."] };
+
+    // Config to respond with mock response
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+    const result = await BlogAPI.signup(formData);
+
+    // Error message will be returned in the same format as response
+    expect(result).toMatchObject(unsuccessful_response);
+
+    // Verify fetch was called with the correct URL and options
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://blog-api-nbd8.onrender.com/api/signup",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+  });
+});
