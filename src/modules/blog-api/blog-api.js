@@ -89,4 +89,31 @@ export default class BlogAPI {
       throw new Error(err);
     }
   }
+
+  static async updateComment(formData, commentId, jwt) {
+    try {
+      // Config options obj
+      const response = await fetch(
+        `https://onrender.com/api/comment/${commentId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${jwt}`,
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      if (!response.ok) {
+        // Parse JSON body to extract HTTP error/msg
+        const { errors } = await response.json();
+        return { errors };
+      }
+
+      return;
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
 }
