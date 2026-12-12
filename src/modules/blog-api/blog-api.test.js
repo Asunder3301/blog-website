@@ -353,7 +353,7 @@ describe("Blog API | Sign Up", () => {
 
     // Config to respond with mock response
     global.fetch.mockResolvedValueOnce({
-      ok: true,
+      ok: false,
       json: async () => mockResponse,
     });
     const result = await BlogAPI.signup(formData);
