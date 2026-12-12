@@ -36,9 +36,9 @@ export default class BlogAPI {
       }
 
       // Filter single post object
-      const { status, id, author, date, title, content, comments } =
+      const { id, author, date, title, content, comments } =
         await response.json();
-      return { status, id, author, date, title, content, comments };
+      return { id, author, date, title, content, comments };
     } catch (err) {
       throw new Error(err);
     }
@@ -46,12 +46,15 @@ export default class BlogAPI {
 
   static async getUser(jwt) {
     try {
-      const response = await fetch("https://blog-api-nbd8.onrender.com/api/user", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${jwt}`,
-        },
-      });
+      const response = await fetch(
+        "https://blog-api-nbd8.onrender.com/api/user",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${jwt}`,
+          },
+        }
+      );
 
       if (!response.ok) {
         // Parse JSON body to extract HTTP error msg
@@ -69,14 +72,17 @@ export default class BlogAPI {
   static async postComment(formData, postId, jwt) {
     try {
       // Config options obj
-      const response = await fetch(`https://blog-api-nbd8.onrender.com/api/post/${postId}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${jwt}`,
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${jwt}`,
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (!response.ok) {
         // Parse JSON body to extract HTTP error/msg
@@ -119,13 +125,16 @@ export default class BlogAPI {
 
   static async signup(formData) {
     try {
-      const response = await fetch("https://blog-api-nbd8.onrender.com/api/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        "https://blog-api-nbd8.onrender.com/api/signup",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (!response.ok) {
         // Parse JSON body to extract HTTP error/msg
@@ -141,13 +150,16 @@ export default class BlogAPI {
 
   static async login(formData) {
     try {
-      const response = await fetch("https://blog-api-nbd8.onrender.com/api/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        "https://blog-api-nbd8.onrender.com/api/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (!response.ok) {
         // Parse JSON body to extract HTTP error/msg
