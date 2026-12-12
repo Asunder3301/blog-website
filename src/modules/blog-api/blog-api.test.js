@@ -197,7 +197,7 @@ describe("Blog API | Post a Comment", () => {
 
     // Verify fetch was called with the correct URL and options
     expect(global.fetch).toHaveBeenCalledWith(
-      `https://blog-api-nbd8.onrender.com/api/comment/${postId}`,
+      `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
       {
         method: "POST",
         headers: {
@@ -225,7 +225,7 @@ describe("Blog API | Post a Comment", () => {
 
     // Verify fetch was called with the correct URL and options
     expect(global.fetch).toHaveBeenCalledWith(
-      `https://blog-api-nbd8.onrender.com/api/comment/${postId}`,
+      `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
       {
         method: "POST",
         headers: {
