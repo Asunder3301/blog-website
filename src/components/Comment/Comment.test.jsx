@@ -15,7 +15,9 @@ describe("Comment Component", () => {
     // Verify that author, date, and content was rendered
     expect(screen.getByText("JohnDoe123")).toBeInTheDocument();
     expect(screen.getByText("01-12-2001")).toBeInTheDocument();
-    expect(screen.getByText("This is a comment on a post.")).toBeInTheDocument();
+    expect(
+      screen.getByText("This is a comment on a post.")
+    ).toBeInTheDocument();
 
     // Verify that the edit button was rendered
     expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
