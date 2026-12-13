@@ -31,7 +31,8 @@ export function Card({ type, id, title, date, author, content, comments }) {
             {comments.map((comment) => {
               <Comment
                 key={comment.id}
-                author={content.author}
+                author={comment.author}
+                date={comment.date}
                 content={comment.content}
               />;
             })}
