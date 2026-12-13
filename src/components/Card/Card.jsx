@@ -28,14 +28,14 @@ export function Card({ type, id, title, date, author, content, comments }) {
 
           {/* Render comments */}
           <div className={styles.footer}>
-            {comments.map((comment) => {
+            {comments.map((comment) => (
               <Comment
                 key={comment.id}
                 author={comment.author}
                 date={comment.date}
                 content={comment.content}
-              />;
-            })}
+              />
+            ))};
           </div>
         </div>
       )}
