@@ -34,7 +34,7 @@ describe("Card Component | Full Card", () => {
     );
 
     // Verify that title, author, date, and content were rendered
-    expect(screen.getByText("Orange")).toBeInTheDocument();
+    expect(screen.getByText("Oranges")).toBeInTheDocument();
     expect(screen.getByText("JohnDoe")).toBeInTheDocument();
     expect(screen.getByText("01-12-2001")).toBeInTheDocument();
     expect(screen.getByText("I really like oranges.")).toBeInTheDocument();
