@@ -19,7 +19,7 @@ export function Comment({ id, author, date, content }) {
 
         {/* Button for editing the comment */}
         <div className={styles.buttons}>
-          <button type={button}>Edit</button>
+          <button type="button">Edit</button>
         </div>
       </div>
     </>
