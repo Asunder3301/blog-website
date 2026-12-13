@@ -18,9 +18,7 @@ describe("Card Component | Half Card", () => {
     expect(screen.getByText("01-12-2001")).toBeInTheDocument();
 
     // Verify that content is not rendered
-    expect(
-      screen.getByText("I really like oranges.")
-    ).not.toBeInTheDocument();
+    expect(screen.getByText("I really like oranges.")).not.toBeInTheDocument();
   });
 });
 
