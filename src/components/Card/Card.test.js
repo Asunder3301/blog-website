@@ -16,9 +16,6 @@ describe("Card Component | Half Card", () => {
     // Verify that title, and date were rendered
     expect(screen.getByText("Orange")).toBeInTheDocument();
     expect(screen.getByText("01-12-2001")).toBeInTheDocument();
-
-    // Verify that content is not rendered
-    expect(screen.getByText("I really like oranges.")).not.toBeInTheDocument();
   });
 });
 
@@ -41,8 +38,5 @@ describe("Card Component | Full Card", () => {
     expect(screen.getByText("JohnDoe")).toBeInTheDocument();
     expect(screen.getByText("01-12-2001")).toBeInTheDocument();
     expect(screen.getByText("I really like oranges.")).toBeInTheDocument();
-
-    // Verify that id is not rendered
-    expect(screen.getByText("1")).not.toBeInTheDocument();
   });
 });

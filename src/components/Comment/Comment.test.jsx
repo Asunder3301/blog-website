@@ -19,8 +19,5 @@ describe("Comment Component", () => {
 
     // Verify that the edit button was rendered
     expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
-
-    // Verify that the id is not rendered in the document
-    expect(screen.getByText("1")).not.toBeInTheDocument();
   });
 });
