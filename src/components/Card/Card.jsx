@@ -1,6 +1,6 @@
 import styles from "./Card.module.css";
 import { Link } from "react-router";
-import { Comment } from "./Comment/Comment.jsx";
+import { Comment } from "../Comment/Comment.jsx";
 
 export function Card({ type, id, title, date, author, content, comments }) {
   return (
