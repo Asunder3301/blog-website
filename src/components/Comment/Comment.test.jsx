@@ -13,7 +13,7 @@ describe("Comment Component", () => {
     );
 
     // Verify that author, date, and content was rendered
-    expect(screeb.getByText("JohnDoe123")).toBeInDocument();
+    expect(screen.getByText("JohnDoe123")).toBeInDocument();
     expect(screen.getByText("01-12-2001")).toBeInDocument();
     expect(screen.getByText("This is a comment on a post.")).toBeInDocument();
 
