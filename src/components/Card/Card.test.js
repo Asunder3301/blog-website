@@ -1,16 +1,19 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { Card } from "./Card.jsx";
 
 describe("Card Component | Half Card", () => {
   test("Render card with title, and date", () => {
     render(
-      <Card
-        type="half"
-        id={1}
-        title="Orange"
-        date="01-12-2001"
-        content="I really like oranges."
-      />
+      <MemoryRouter>
+        <Card
+          type="half"
+          id={1}
+          title="Orange"
+          date="01-12-2001"
+          content="I really like oranges."
+        />
+      </MemoryRouter>
     );
 
     // Verify that title, and date were rendered
