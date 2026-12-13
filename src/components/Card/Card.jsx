@@ -6,12 +6,12 @@ export function Card({ type, id, title, date, author, content, comments }) {
   return (
     <>
       {type === "half" ? (
-        <button className={styles.halfCard} type="button">
+        <div className={styles.halfCard}>
           <Link to={`/post/${id}`}>
             <h2 className={styles.title}>{title}</h2>
           </Link>
           <p className={styles.date}>{date}</p>
-        </button>
+        </div>
       ) : (
         <div className={styles.fullCard}>
           {/* Render title, author, date */}
@@ -35,7 +35,8 @@ export function Card({ type, id, title, date, author, content, comments }) {
                 date={comment.date}
                 content={comment.content}
               />
-            ))};
+            ))}
+            ;
           </div>
         </div>
       )}
