@@ -58,3 +58,48 @@ describe("Form Component | Post Form", () => {
     expect(cancel).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Form Component | Update Form", () => {
+  test("Render appropriate form", () => {
+    const mockRef = { current: null };
+
+    render(
+      <Form
+        type="update_comment"
+        submit={jest.fn()}
+        close={jest.fn()}
+        ref={mockRef}
+      />
+    );
+
+    expect(screen.getByText("Update Comment")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
+  });
+
+  test("Call event handlers when clicked", async () => {
+    const mockRef = { current: null };
+    const submit = jest.fn((e) => e.preventDefault());
+    const cancel = jest.fn();
+    const user = userEvent.setup();
+
+    render(
+      <Form
+        type="update_comment"
+        submit={submit}
+        close={cancel}
+        ref={mockRef}
+      />
+    );
+
+    const submitBtn = screen.getByRole("button", { name: "Submit" });
+    const cancelBtn = screen.getByRole("button", { name: "Cancel" });
+
+    await user.click(submitBtn);
+    await user.click(cancelBtn);
+
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+});
