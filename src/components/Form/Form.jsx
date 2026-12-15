@@ -70,3 +70,37 @@ function Update({ submit, close, ref }) {
     </>
   );
 }
+
+function Signup({ submit, close, ref }) {
+  return (
+    <>
+      <form ref={ref} noValidate={true}>
+        <legend>Enter Information Below</legend>
+
+        <div className={styles.group}>
+          <label htmlFor="username">Username:</label>
+          <input type="text" id="username" name="username"></input>
+        </div>
+
+        <div className={styles.group}>
+          <label htmlFor="password">Password:</label>
+          <input type="password" id="password" name="password"></input>
+        </div>
+
+        <div className={styles.group}>
+          <label htmlFor="confirm">Confirm Password:</label>
+          <input type="password" id="confirm" name="confirm"></input>
+        </div>
+
+        <div className={styles.buttons}>
+          <button type="button" onClick={close}>
+            Cancel
+          </button>
+          <button type="submit" onClick={submit}>
+            Submit
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}
