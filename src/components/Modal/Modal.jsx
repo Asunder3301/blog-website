@@ -4,6 +4,9 @@ import { useRef, useState } from "react";
 import { useParams, useOutletContext } from "react-router";
 import { Form } from "../Form/Form.jsx";
 
+// NOTE: type must be either post_comment, update_comment, signup, or login
+// AND action must be an object { type: "action" }
+
 export function Modal({ label, type, action }) {
   const [errors, setErrors] = useState(null);
   const [jwt, setJwt] = useOutletContext();
