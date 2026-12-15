@@ -150,3 +150,49 @@ describe("Form Component | Signup Form", () => {
     expect(cancel).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Form Component | Login Form", () => {
+  test("Render appropriate form", () => {
+    const mockRef = { current: null };
+
+    render(
+      <Form
+        type="login"
+        submit={jest.fn()}
+        close={jest.fn()}
+        ref={mockRef}
+      />
+    );
+
+    expect(screen.getByText("Enter Information Below")).toBeInTheDocument();
+    expect(screen.getByLabelText("Username:")).toBeInTheDocument();
+    expect(screen.getByLabelText("Password:")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
+  });
+
+  test("Call event handlers when clicked", async () => {
+    const mockRef = { current: null };
+    const submit = jest.fn((e) => e.preventDefault());
+    const cancel = jest.fn();
+    const user = userEvent.setup();
+
+    render(
+      <Form
+        type="login"
+        submit={submit}
+        close={cancel}
+        ref={mockRef}
+      />
+    );
+
+    const submitBtn = screen.getByRole("button", { name: "Submit" });
+    const cancelBtn = screen.getByRole("button", { name: "Cancel" });
+
+    await user.click(submitBtn);
+    await user.click(cancelBtn);
+
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+});
