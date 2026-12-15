@@ -41,3 +41,32 @@ function Post({ submit, close, ref }) {
     </>
   );
 }
+
+function Update({ submit, close, ref }) {
+  return (
+    <>
+      <form ref={ref} noValidate={true}>
+        <legend>Update Comment</legend>
+
+        <div className={styles.group}>
+          <textarea
+            id="content"
+            name="content"
+            rows={10}
+            cols={10}
+            placeholder="Write your updated comment here."
+          ></textarea>
+        </div>
+
+        <div className={styles.buttons}>
+          <button type="button" onClick={close}>
+            Cancel
+          </button>
+          <button type="submit" onClick={submit}>
+            Submit
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}
