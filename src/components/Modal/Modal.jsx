@@ -15,6 +15,51 @@ export function Modal({ label, type, action }) {
   //Create a refrence to the form in the DOm
   const formRef = useRef(null);
 
+  // Returns true if successful, false if there were errors
+  async function reducer(action, data) {
+    // Reset errors
+    setErrors(null);
+
+    switch (action.type) {
+      case "post_comment": {
+        const result = await BlogAPI.postComment(data, postId, jwt);
+        if (result) {
+          setErrors(result);
+          return false;
+        }
+        return true;
+      }
+      case "update_comment": {
+        const result = await BlogAPI.updateComment(data, commentId, jwt);
+        if (result) {
+          setErrors(result);
+          return false;
+        }
+        return true;
+      }
+      case "signup": {
+        const result = await BlogAPI.signup(data);
+        if (result) {
+          setErrors(result);
+          return false;
+        }
+        return true;
+      }
+      case "login": {
+        const result = await BlogAPI.login(data);
+        if (result.errors) {
+          setErrors(result.errors);
+          return false;
+        }
+        setJwt(result.accessToken);
+        return true;
+      }
+      default: {
+        throw new Error(`Unknown action: ${action.type}`);
+      }
+    }
+  }
+
   const openDialog = () => {
     // Reset errors
     setErrors(null);
