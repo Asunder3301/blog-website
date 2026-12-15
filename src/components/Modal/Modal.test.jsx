@@ -12,7 +12,7 @@ beforeAll(() => {
   });
 });
 
-// Mock Param and Context values 
+// Mock Param and Context values
 jest.unstable_mockModule("react-router", async () => {
   return {
     useParams: () => ({ id: "123" }),
