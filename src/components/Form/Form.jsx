@@ -1,0 +1,43 @@
+import styles from "./Form.modules.css";
+
+// NOTE: type and action can be either post_comment, update_comment, signup, or login
+
+export function Form({ type, submit, close, ref }) {
+  const forms = {
+    post_comment: <Post submit={submit} close={close} ref={ref} />,
+    update_comment: <Update submit={submit} close={close} ref={ref} />,
+    signup: <Signup submit={submit} close={close} ref={ref} />,
+    login: <Login submit={submit} close={close} ref={ref} />,
+  };
+
+  return <>{forms[type] || <p>Error: Could not find form.</p>}</>;
+}
+
+function Post({ submit, close, ref }) {
+  return (
+    <>
+      <form ref={ref} noValidate={true}>
+        <legend>Enter Comment</legend>
+
+        <div className={styles.group}>
+          <textarea
+            id="content"
+            name="content"
+            rows={10}
+            cols={10}
+            placeholder="Write your comment here."
+          ></textarea>
+        </div>
+
+        <div className={styles.buttons}>
+          <button type="button" onClick={close}>
+            Cancel
+          </button>
+          <button type="submit" onClick={submit}>
+            Submit
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}
