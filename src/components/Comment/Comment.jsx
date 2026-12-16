@@ -16,11 +16,6 @@ export function Comment({ id, author, date, content }) {
         <div className={styles.body}>
           <p className={styles.content}>{content}</p>
         </div>
-
-        {/* Button for editing the comment */}
-        <div className={styles.buttons}>
-          <button type="button">Edit</button>
-        </div>
       </div>
     </>
   );
