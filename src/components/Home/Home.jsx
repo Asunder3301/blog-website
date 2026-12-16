@@ -12,6 +12,16 @@ export function Home() {
         <Modal label="Sign Up" type="signup" action={{ type: "signup" }} />
         <Modal label="Log In" type="login" action={{ type: "login" }} />
       </div>
+
+      <div className={styles.list}>
+        {posts?.length > 0 ? (
+          posts.map((post) => (
+            <Card id={post.id} title={post.title} date={post.date} />
+          ))
+        ) : (
+          <p>No post found.</p>
+        )}
+      </div>
     </>
   );
 }
