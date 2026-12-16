@@ -1,4 +1,5 @@
 import styles from "./Comment.module.css";
+import { Modal } from "../Modal/Modal";
 
 export function Comment({ id, author, date, content }) {
   return (
@@ -16,6 +17,13 @@ export function Comment({ id, author, date, content }) {
         <div className={styles.body}>
           <p className={styles.content}>{content}</p>
         </div>
+
+        <Modal
+          commentId={id}
+          label="Edit Comment"
+          type="update_comment"
+          action={{ type: "update_comment" }}
+        />
       </div>
     </>
   );
