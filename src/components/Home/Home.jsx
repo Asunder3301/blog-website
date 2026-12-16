@@ -1,10 +1,10 @@
 import styles from "./Home.module.css";
-import { useOutletConext } from "react-router";
+import { useOutletContext } from "react-router";
 import { Modal } from "../Modal/Modal";
 import { Card } from "../Card/Card";
 
 export function Home() {
-  const [posts] = useOutletConext();
+  const [posts] = useOutletContext();
 
   return (
     <>
@@ -16,7 +16,7 @@ export function Home() {
       <div className={styles.list}>
         {posts?.length > 0 ? (
           posts.map((post) => (
-            <Card id={post.id} title={post.title} date={post.date} />
+            <Card key={post.id} id={post.id} title={post.title} date={post.date} />
           ))
         ) : (
           <p>No post found.</p>
