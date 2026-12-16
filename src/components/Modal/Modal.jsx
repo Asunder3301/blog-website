@@ -7,10 +7,10 @@ import { Form } from "../Form/Form.jsx";
 // NOTE: type must be either post_comment, update_comment, signup, or login
 // AND action must be an object { type: "action" }
 
-export function Modal({ label, type, action }) {
+export function Modal({ commentId, label, type, action }) {
   const [errors, setErrors] = useState(null);
   const [jwt, setJwt] = useOutletContext();
-  const { postId, commentId } = useParams();
+  const { postId } = useParams();
 
   // Create a reference to the dialog in the DOM
   const dialogRef = useRef(null);
