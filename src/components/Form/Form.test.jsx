@@ -40,12 +40,7 @@ describe("Form Component | Post Form", () => {
     const user = userEvent.setup();
 
     render(
-      <Form
-        type="post_comment"
-        submit={submit}
-        close={cancel}
-        ref={mockRef}
-      />
+      <Form type="post_comment" submit={submit} close={cancel} ref={mockRef} />
     );
 
     const submitBtn = screen.getByRole("button", { name: "Submit" });
@@ -109,12 +104,7 @@ describe("Form Component | Signup Form", () => {
     const mockRef = { current: null };
 
     render(
-      <Form
-        type="signup"
-        submit={jest.fn()}
-        close={jest.fn()}
-        ref={mockRef}
-      />
+      <Form type="signup" submit={jest.fn()} close={jest.fn()} ref={mockRef} />
     );
 
     expect(screen.getByText("Enter Information Below")).toBeInTheDocument();
@@ -131,14 +121,7 @@ describe("Form Component | Signup Form", () => {
     const cancel = jest.fn();
     const user = userEvent.setup();
 
-    render(
-      <Form
-        type="signup"
-        submit={submit}
-        close={cancel}
-        ref={mockRef}
-      />
-    );
+    render(<Form type="signup" submit={submit} close={cancel} ref={mockRef} />);
 
     const submitBtn = screen.getByRole("button", { name: "Submit" });
     const cancelBtn = screen.getByRole("button", { name: "Cancel" });
@@ -156,12 +139,7 @@ describe("Form Component | Login Form", () => {
     const mockRef = { current: null };
 
     render(
-      <Form
-        type="login"
-        submit={jest.fn()}
-        close={jest.fn()}
-        ref={mockRef}
-      />
+      <Form type="login" submit={jest.fn()} close={jest.fn()} ref={mockRef} />
     );
 
     expect(screen.getByText("Enter Information Below")).toBeInTheDocument();
@@ -177,14 +155,7 @@ describe("Form Component | Login Form", () => {
     const cancel = jest.fn();
     const user = userEvent.setup();
 
-    render(
-      <Form
-        type="login"
-        submit={submit}
-        close={cancel}
-        ref={mockRef}
-      />
-    );
+    render(<Form type="login" submit={submit} close={cancel} ref={mockRef} />);
 
     const submitBtn = screen.getByRole("button", { name: "Submit" });
     const cancelBtn = screen.getByRole("button", { name: "Cancel" });
