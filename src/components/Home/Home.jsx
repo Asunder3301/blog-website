@@ -1,0 +1,17 @@
+import styles from "./Home.module.css";
+import { useOutletConext } from "react-router";
+import { Modal } from "../Modal/Modal";
+import { Card } from "../Card/Card";
+
+export function Home() {
+  const [posts] = useOutletConext();
+
+  return (
+    <>
+      <div className={styles.user}>
+        <Modal label="Sign Up" type="signup" action={{ type: "signup" }} />
+        <Modal label="Log In" type="login" action={{ type: "login" }} />
+      </div>
+    </>
+  );
+}
