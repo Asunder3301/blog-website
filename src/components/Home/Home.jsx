@@ -16,7 +16,13 @@ export function Home() {
       <div className={styles.list}>
         {posts?.length > 0 ? (
           posts.map((post) => (
-            <Card key={post.id} id={post.id} title={post.title} date={post.date} />
+            <Card
+              key={post.id}
+              type="half"
+              id={post.id}
+              title={post.title}
+              date={post.date}
+            />
           ))
         ) : (
           <p>No post found.</p>
