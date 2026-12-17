@@ -17,7 +17,7 @@ export const App = () => {
   }, []);
 
   if (!posts) {
-    return <p>Loading...</p>
+    return <p>Loading...</p>;
   }
 
   if (posts.errors) {
@@ -31,4 +31,16 @@ export const App = () => {
       </div>
     );
   }
+
+  return (
+    <>
+      <div className={styles.header}>
+        <h1>My Blog</h1>
+      </div>
+
+      <main className={styles.main}>
+        <Outlet context={{ posts }} />
+      </main>
+    </>
+  );
 };
