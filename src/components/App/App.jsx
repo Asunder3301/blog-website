@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 
 export const App = () => {
   const [posts, SetPosts] = useState(undefined);
+  const [jwt, setJwt] = useState(undefined);
 
   useEffect(() => {
     const getPosts = async () => {
@@ -39,7 +40,7 @@ export const App = () => {
       </div>
 
       <main className={styles.main}>
-        <Outlet context={{ posts }} />
+        <Outlet context={{ posts, jwt, setJwt }} />
       </main>
     </>
   );
