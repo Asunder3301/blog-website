@@ -15,4 +15,8 @@ export const App = () => {
 
     getPosts();
   }, []);
+
+  if (!posts) {
+    return <p>Loading...</p>
+  }
 };
