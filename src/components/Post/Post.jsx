@@ -18,4 +18,31 @@ export function Post() {
       getResult(postId);
     }
   }, [postId]);
+
+  if (!result) {
+    return <p>Loading...</p>;
+  }
+
+  if (result.errors) {
+    return <p className={styles.errors}>{result.errors}</p>;
+  }
+
+  return (
+    <>
+      <div className={styles.nav}>
+        <Link to="/">Home</Link>
+      </div>
+      <div className={styles.content}>
+        <Card
+          type="full"
+          id={result.id}
+          title={result.title}
+          date={result.date}
+          author={result.author}
+          content={result.content}
+          comments={result.comments}
+        />
+      </div>
+    </>
+  );
 }
