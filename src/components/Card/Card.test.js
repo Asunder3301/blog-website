@@ -1,6 +1,18 @@
+import { jest } from "@jest/globals";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { Card } from "./Card.jsx";
+
+jest.unstable_mockModule("../Comment/Comment.jsx", () => ({
+  Comment: ({ id, author, date, content }) => (
+    <div key={id}>
+      <div>{author}</div>
+      <div>{date}</div>
+      <div>{content}</div>
+    </div>
+  ),
+}));
+
+const { Card } = await import("./Card.jsx");
 
 describe("Card Component | Half Card", () => {
   test("Render card with title, and date", () => {
@@ -35,7 +47,7 @@ describe("Card Component | Full Card", () => {
         author="JohnDoe"
         date="01-12-2001"
         content="I really like oranges."
-        comments={[{ id: 1, author: "Asunder3301", content: "I don't :(" }]}
+        comments={[{ id: 1, author: "Asunder3301", date: "01-26-2001", content: "I don't :(" }]}
       />
     );
 
