@@ -19,4 +19,16 @@ export const App = () => {
   if (!posts) {
     return <p>Loading...</p>
   }
+
+  if (posts.errors) {
+    return (
+      <div className={styles.errors}>
+        {result.errors.map((err, index) => (
+          <p className={styles.error} key={`${err}-${index}`}>
+            {err}
+          </p>
+        ))}
+      </div>
+    );
+  }
 };
