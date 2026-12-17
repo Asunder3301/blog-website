@@ -57,4 +57,18 @@ describe("Post Component", () => {
       expect(await screen.findByText(val)).toBeInTheDocument();
     }
   });
+
+  test("Unsuccessful response", async () => {
+    const mockResult = { errors: ["error 1", "error 2"] };
+
+    // Config BlogAPI to respond with mock
+    mockGetPost.mockResolvedValue(mockResult);
+
+    render(<Post />);
+
+    // Verify that the errors were rendered
+    for (const err of mockResult.errors) {
+      expect(await screen.findByText(err)).toBeInTheDocument();
+    }
+  });
 });
