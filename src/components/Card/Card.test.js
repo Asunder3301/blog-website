@@ -47,7 +47,14 @@ describe("Card Component | Full Card", () => {
         author="JohnDoe"
         date="01-12-2001"
         content="I really like oranges."
-        comments={[{ id: 1, author: "Asunder3301", date: "01-26-2001", content: "I don't :(" }]}
+        comments={[
+          {
+            id: 1,
+            author: "Asunder3301",
+            date: "01-26-2001",
+            content: "I don't :(",
+          },
+        ]}
       />
     );
 

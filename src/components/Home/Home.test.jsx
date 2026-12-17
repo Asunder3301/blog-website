@@ -5,16 +5,16 @@ import { screen, render } from "@testing-library/react";
 const posts = [
   { id: 1, title: "Kittens", date: "01-20-2001" },
   { id: 2, title: "Pumpkin Spice", date: "02-17-2001" },
-  { id: 3, title: "I need a job", date: "12-16-2026" }
+  { id: 3, title: "I need a job", date: "12-16-2026" },
 ];
 
 // Mock Modal component
 jest.unstable_mockModule("../Modal/Modal.jsx", () => ({
-    Modal: () => {
-        <>
-            <button type="button"></button>
-        </>
-    }
+  Modal: () => {
+    <>
+      <button type="button"></button>
+    </>;
+  },
 }));
 
 // Mock Card component

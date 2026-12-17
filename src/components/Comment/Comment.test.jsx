@@ -3,11 +3,11 @@ import { render, screen } from "@testing-library/react";
 
 // Mock Modal component
 jest.unstable_mockModule("../Modal/Modal.jsx", () => ({
-    Modal: () => {
-        <>
-            <button type="button"></button>
-        </>
-    }
+  Modal: () => {
+    <>
+      <button type="button"></button>
+    </>;
+  },
 }));
 
 const { Comment } = await import("../Comment/Comment.jsx");
