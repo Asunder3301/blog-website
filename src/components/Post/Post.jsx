@@ -24,7 +24,15 @@ export function Post() {
   }
 
   if (result.errors) {
-    return <p className={styles.errors}>{result.errors}</p>;
+    return (
+      <div className={styles.errors}>
+        {result.errors.map((err, index) => (
+          <p className={styles.error} key={`${err}-${index}`}>
+            {err}
+          </p>
+        ))}
+      </div>
+    );
   }
 
   return (
