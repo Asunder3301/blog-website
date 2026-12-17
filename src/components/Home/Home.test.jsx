@@ -1,4 +1,4 @@
-import { expect, jest } from "@jest/globals";
+import { jest } from "@jest/globals";
 import { screen, render } from "@testing-library/react";
 
 // Mock posts
