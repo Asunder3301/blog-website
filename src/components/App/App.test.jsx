@@ -1,8 +1,11 @@
-import { jest, test } from "@jest/globals";
+import { jest } from "@jest/globals";
 import { screen, render } from "@testing-library/react";
 
 // Mocked BlogAPI method
 const mockGetAllPosts = jest.fn();
+
+// Mocked LocalStorage method
+const mockGetFromLocal = jest.fn();
 
 // Mock Outlet component
 jest.unstable_mockModule("react-router", () => ({
@@ -13,6 +16,13 @@ jest.unstable_mockModule("react-router", () => ({
 jest.unstable_mockModule("../../modules/blog-api/blog-api.js", () => ({
   default: {
     getAllPosts: mockGetAllPosts,
+  },
+}));
+
+// Config LocalStorage to use mocked method
+jest.unstable_mockModule("../../modules/storage/local-storage.js", () => ({
+  default: {
+    getFromLocal: mockGetFromLocal,
   },
 }));
 
