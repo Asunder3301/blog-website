@@ -52,7 +52,7 @@ describe("Local Storage", () => {
 
   describe("Get From Local", () => {
     test("Successful response", () => {
-      stor["jwt"] = "1234";
+      store["jwt"] = "1234";
 
       const result = LocalStorage.getFromLocal("jwt");
       expect(result).toBe("1234");
