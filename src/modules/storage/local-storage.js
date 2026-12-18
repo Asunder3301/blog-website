@@ -31,7 +31,7 @@ export default class LocalStorage {
     } catch (err) {
       return (
         err instanceof DOMException &&
-        e.name === "QoutaExceededError" &&
+        err.name === "QoutaExceededError" &&
         // Acknoledge QoutaExceededError only if storage is populated
         storage &&
         storage.length !== 0
