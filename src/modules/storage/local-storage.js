@@ -1,4 +1,12 @@
 export default class LocalStorage {
+  static getFromLocal(key) {
+    if (!this.#storageAvailable("localStorage")) {
+      return { errors: ["Storage not avaliable"] };
+    }
+
+    return localStorage.getItem(key);
+  }
+
   static #storageAvailable(type) {
     let storage;
 
