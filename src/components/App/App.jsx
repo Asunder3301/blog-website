@@ -4,14 +4,14 @@ import { Outlet } from "react-router";
 import { useState, useEffect } from "react";
 
 export const App = () => {
-  const [posts, SetPosts] = useState(undefined);
+  const [posts, setPosts] = useState(undefined);
   const [jwt, setJwt] = useState(undefined);
 
   useEffect(() => {
     const getPosts = async () => {
       const posts = await BlogAPI.getAllPosts();
 
-      SetPosts(posts);
+      setPosts(posts);
     };
 
     getPosts();
