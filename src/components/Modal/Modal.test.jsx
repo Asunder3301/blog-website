@@ -16,7 +16,7 @@ beforeAll(() => {
 jest.unstable_mockModule("react-router", async () => {
   return {
     useParams: () => ({ id: "123" }),
-    useOutletContext: () => ["111", jest.fn()],
+    useOutletContext: () => ["111"],
   };
 });
 
