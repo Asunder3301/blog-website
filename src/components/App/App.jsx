@@ -50,7 +50,7 @@ export const App = () => {
       </div>
 
       <main className={styles.main}>
-        <Outlet context={{ posts, jwt, setJwt }} />
+        <Outlet context={{ posts, jwt }} />
       </main>
     </>
   );
