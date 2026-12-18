@@ -1,5 +1,6 @@
 import styles from "./App.module.css";
 import BlogAPI from "../../modules/blog-api/blog-api";
+import LocalStorage from "../../modules/storage/local-storage";
 import { Outlet } from "react-router";
 import { useState, useEffect } from "react";
 
@@ -14,7 +15,16 @@ export const App = () => {
       setPosts(posts);
     };
 
+    const getJwt = () => {
+      const jwt = LocalStorage.getFromLocal("jwt");
+
+      if (jwt.errors) return;
+
+      setJwt(jwt);
+    };
+
     getPosts();
+    getJwt();
   }, []);
 
   if (!posts) {
