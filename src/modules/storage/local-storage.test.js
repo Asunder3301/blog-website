@@ -31,7 +31,7 @@ describe("Local Storage", () => {
     jest.clearAllMocks();
   });
 
-  const unsuccessfulResponse = { errors: ["Storage not available"] };
+  const unsuccessfulResponse = { errors: ["Storage not avaliable"] };
 
   describe("Add to Local", () => {
     test("Successful response", () => {
