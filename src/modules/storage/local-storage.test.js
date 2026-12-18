@@ -38,6 +38,15 @@ describe("Local Storage", () => {
       const result = LocalStorage.addToLocal("jwt", "1234");
       expect(result).toBe(true);
       expect(store["jwt"]).toBe("1234");
+    });
+
+    test("Unsuccessful response", () => {
+      storageMock.setItem.mockImplementationOnce(() => {
+        throw new DOMException("Storage disabled", "SecurityError");
+      });
+
+      const result = LocalStorage.addToLocal("jwt", "1234");
+      expect(result).toMatchObject(unsuccessfulResponse);
     })
   })
 });
