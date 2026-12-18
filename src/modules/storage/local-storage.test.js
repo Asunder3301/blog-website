@@ -47,6 +47,15 @@ describe("Local Storage", () => {
 
       const result = LocalStorage.addToLocal("jwt", "1234");
       expect(result).toMatchObject(unsuccessfulResponse);
-    })
-  })
+    });
+  });
+
+  describe("Get From Local", () => {
+    test("Successful response", () => {
+      stor["jwt"] = "1234";
+
+      const result = LocalStorage.getFromLocal("jwt", "1234");
+      expect(result).toBe("1234");
+    });
+  });
 });
