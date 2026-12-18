@@ -65,6 +65,6 @@ describe("Local Storage", () => {
 
       const result = LocalStorage.getFromLocal("jwt");
       expect(result).toMatchObject(unsuccessfulResponse);
-    })
+    });
   });
 });
