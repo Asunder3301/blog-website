@@ -30,7 +30,9 @@ const { App } = await import("./App.jsx");
 
 describe("App component", () => {
   beforeEach(() => {
-    mockGetAllPosts.mockClear(); // Reset call
+    // Reset calls
+    mockGetAllPosts.mockClear();
+    mockGetFromLocal.mockClear();
   });
 
   test("Successful response", async () => {
@@ -39,8 +41,13 @@ describe("App component", () => {
       { id: 2, title: "Peaches", date: "01-16-2001" },
     ];
 
+    const mockJwt = "1234";
+
     // Config BlogAPI to respond with mock
     mockGetAllPosts.mockResolvedValue(mockResult);
+
+    // Config LocalStorage to response with mock
+    mockGetFromLocal.mockResolvedValue(mockJwt);
 
     render(<App />);
 
@@ -51,8 +58,13 @@ describe("App component", () => {
   test("unsuccessful response", async () => {
     const mockResult = { errors: ["error 1", "error 2"] };
 
+    const mockError = { errors: ["Storage not avaliable"] };
+
     // Config BlogAPI to respond with mock
     mockGetAllPosts.mockResolvedValue(mockResult);
+
+    // Config LocalStorage to respond with mock
+    mockGetFromLocal.mockResolvedValue(mockError);
 
     render(<App />);
 
