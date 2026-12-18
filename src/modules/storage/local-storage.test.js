@@ -32,4 +32,12 @@ describe("Local Storage", () => {
   });
 
   const unsuccessfulResponse = { errors: ["Storage not available"] };
+
+  describe("Add to Local", () => {
+    test("Successful response", () => {
+      const result = LocalStorage.addToLocal("jwt", "1234");
+      expect(result).toBe(true);
+      expect(store["jwt"]).toBe("1234");
+    })
+  })
 });
