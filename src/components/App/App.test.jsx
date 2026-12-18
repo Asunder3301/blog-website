@@ -1,4 +1,4 @@
-import { jest } from "@jest/globals";
+import { jest, test } from "@jest/globals";
 import { screen, render } from "@testing-library/react";
 
 // Mocked BlogAPI method
@@ -21,6 +21,21 @@ const { App } = await import("./App.jsx");
 describe("App component", () => {
   beforeEach(() => {
     mockGetAllPosts.mockClear(); // Reset call
+  });
+
+  test("Successful response", async () => {
+    const mockResult = [
+        { id: 1, title: "Oranges", date: "01-12-2001" },
+        { id: 2, title: "Peaches", date: "01-16-2001" }
+    ];
+
+    // Config BlogAPI to respond with mock
+    mockGetAllPosts.mockResolvedValue(mockResult);
+
+    render(<App/>);
+
+    // Verify that the Blog Page was rendered
+    expect(await screen.findByText("My Blog")).toBeInTheDocument();
   });
 
   test("unsuccessful response", async () => {
