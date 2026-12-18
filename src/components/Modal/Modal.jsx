@@ -1,5 +1,6 @@
 import styles from "./Modal.module.css";
 import BlogAPI from "../../modules/blog-api/blog-api.js";
+import LocalStorage from "../../modules/storage/local-storage.js";
 import { useRef, useState } from "react";
 import { useParams, useOutletContext } from "react-router";
 import { Form } from "../Form/Form.jsx";
@@ -9,7 +10,7 @@ import { Form } from "../Form/Form.jsx";
 
 export function Modal({ commentId, label, type, action }) {
   const [errors, setErrors] = useState(null);
-  const [jwt, setJwt] = useOutletContext();
+  const [jwt] = useOutletContext();
   const { postId } = useParams();
 
   // Create a reference to the dialog in the DOM
@@ -54,7 +55,7 @@ export function Modal({ commentId, label, type, action }) {
           setErrors(result.errors);
           return false;
         }
-        setJwt(result.accessToken);
+        LocalStorage.addToLocal("jwt", result.accessToken);
         return true;
       }
       default: {
