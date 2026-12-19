@@ -15,7 +15,7 @@ export const App = () => {
       setPosts(posts);
     };
 
-    const getJwt = () => {
+    const getJwt =  async () => {
       const jwt = LocalStorage.getFromLocal("jwt");
 
       if (jwt.errors) return;
