@@ -19,7 +19,7 @@ export default class BlogAPI {
         date,
       }));
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed to fetch posts", { cause: err });
     }
   }
 
@@ -40,7 +40,7 @@ export default class BlogAPI {
         await response.json();
       return { id, author, date, title, content, comments };
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed to fetch posts", { cause: err });
     }
   }
 
@@ -65,7 +65,7 @@ export default class BlogAPI {
       const { username, posts, comments } = await response.json();
       return { username, posts, comments };
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed to fetch user", { cause: err });
     }
   }
 
@@ -92,7 +92,7 @@ export default class BlogAPI {
 
       return;
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed to psot comment(fetchAPI)", { cause: err });
     }
   }
 
@@ -119,7 +119,7 @@ export default class BlogAPI {
 
       return;
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed ot update comment(fetchAPI)", { cause: err });
     }
   }
 
@@ -144,7 +144,7 @@ export default class BlogAPI {
 
       return;
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed to sign up(fetchAPI)", { cause: err });
     }
   }
 
@@ -171,7 +171,7 @@ export default class BlogAPI {
       const { accessToken } = await response.json();
       return { accessToken };
     } catch (err) {
-      throw new Error(err);
+      throw new Error("Failed to log in(fetchAPI)", { cause: err });
     }
   }
 }
