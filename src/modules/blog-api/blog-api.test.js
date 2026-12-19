@@ -200,6 +200,7 @@ describe("Blog API | Post a Comment", () => {
       `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
       {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${jwt}`,
@@ -228,6 +229,7 @@ describe("Blog API | Post a Comment", () => {
       `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
       {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${jwt}`,
@@ -271,6 +273,7 @@ describe("Blog API | Update a Comment", () => {
       `https://blog-api-nbd8.onrender.com/api/comment/${commentId}`,
       {
         method: "PUT",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${jwt}`,
@@ -299,6 +302,7 @@ describe("Blog API | Update a Comment", () => {
       `https://blog-api-nbd8.onrender.com/api/comment/${commentId}`,
       {
         method: "PUT",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${jwt}`,
@@ -497,6 +501,7 @@ describe("Blog API | User Info", () => {
       "https://blog-api-nbd8.onrender.com/api/user",
       {
         method: "GET",
+        credentials: "include",
         headers: {
           Authorization: `Bearer ${jwt}`,
         },
@@ -522,6 +527,7 @@ describe("Blog API | User Info", () => {
       "https://blog-api-nbd8.onrender.com/api/user",
       {
         method: "GET",
+        credentials: "include",
         headers: {
           Authorization: `Bearer ${jwt}`,
         },
