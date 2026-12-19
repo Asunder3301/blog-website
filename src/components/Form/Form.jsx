@@ -1,4 +1,4 @@
-import styles from "./Form.modules.css";
+import styles from "./Form.module.css";
 
 // NOTE: type and action can be either post_comment, update_comment, signup, or login
 
