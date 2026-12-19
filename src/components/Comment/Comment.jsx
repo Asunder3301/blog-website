@@ -1,5 +1,5 @@
 import styles from "./Comment.module.css";
-import { Modal } from "../Modal/Modal";
+import { Modal } from "../Modal/Modal.jsx";
 
 export function Comment({ id, author, date, content }) {
   return (

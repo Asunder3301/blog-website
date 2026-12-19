@@ -1,5 +1,5 @@
 import styles from "./Post.module.css";
-import BlogAPI from "../../modules/blog-api/blog-api";
+import BlogAPI from "../../modules/blog-api/blog-api.js";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { Card } from "../Card/Card.jsx";

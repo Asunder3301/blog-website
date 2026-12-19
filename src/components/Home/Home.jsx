@@ -1,7 +1,7 @@
 import styles from "./Home.module.css";
 import { useOutletContext } from "react-router";
-import { Modal } from "../Modal/Modal";
-import { Card } from "../Card/Card";
+import { Modal } from "../Modal/Modal.jsx";
+import { Card } from "../Card/Card.jsx";
 
 export function Home() {
   const [posts] = useOutletContext();

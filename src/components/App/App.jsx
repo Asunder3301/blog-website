@@ -1,6 +1,6 @@
 import styles from "./App.module.css";
-import BlogAPI from "../../modules/blog-api/blog-api";
-import LocalStorage from "../../modules/storage/local-storage";
+import BlogAPI from "../../modules/blog-api/blog-api.js";
+import LocalStorage from "../../modules/storage/local-storage.js";
 import { Outlet } from "react-router";
 import { useState, useEffect } from "react";
 
