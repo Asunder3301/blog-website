@@ -34,8 +34,8 @@ export const App = () => {
   if (posts.errors) {
     return (
       <div className={styles.errors}>
-        {posts.errors.map((err, index) => (
-          <p className={styles.error} key={`${err}-${index}`}>
+        {posts.errors.map((err) => (
+          <p className={styles.error} key={`${err}`}>
             {err}
           </p>
         ))}

@@ -103,8 +103,8 @@ export function Modal({ commentId, label, type, action }) {
             {errors?.length > 0 && (
               <div className={styles.errors}>
                 <ul className={styles.list}>
-                  {errors.map((err, index) => (
-                    <li className={styles.error} key={`${err}-${index}`}>
+                  {errors.map((err) => (
+                    <li className={styles.error} key={`${err}`}>
                       {err}
                     </li>
                   ))}

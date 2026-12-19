@@ -26,8 +26,8 @@ export function Post() {
   if (result.errors) {
     return (
       <div className={styles.errors}>
-        {result.errors.map((err, index) => (
-          <p className={styles.error} key={`${err}-${index}`}>
+        {result.errors.map((err) => (
+          <p className={styles.error} key={`${err}`}>
             {err}
           </p>
         ))}
