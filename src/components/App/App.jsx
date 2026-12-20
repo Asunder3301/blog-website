@@ -15,7 +15,7 @@ export const App = () => {
       setPosts(posts);
     };
 
-    const getJwt =  async () => {
+    const getJwt = async () => {
       const jwt = LocalStorage.getFromLocal("jwt");
 
       if (jwt.errors) return;
@@ -41,6 +41,12 @@ export const App = () => {
         ))}
       </div>
     );
+  }
+
+  if (posts.message) {
+    <div className={styles.main}>
+      <p>{posts.message}</p>
+    </div>;
   }
 
   return (
