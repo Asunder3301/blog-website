@@ -44,9 +44,11 @@ export const App = () => {
   }
 
   if (posts.message) {
-    <div className={styles.main}>
-      <p>{posts.message}</p>
-    </div>;
+    return (
+      <div className={styles.main}>
+        <p>{posts.message}</p>
+      </div>
+    );
   }
 
   return (
