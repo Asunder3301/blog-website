@@ -16,7 +16,7 @@ export function Form({ type, submit, close, ref }) {
 function Post({ submit, close, ref }) {
   return (
     <>
-      <form ref={ref} noValidate={true}>
+      <form ref={ref} onSubmit={submit} noValidate={true}>
         <legend>Enter Comment</legend>
 
         <div className={styles.group}>
@@ -33,9 +33,7 @@ function Post({ submit, close, ref }) {
           <button type="button" onClick={close}>
             Cancel
           </button>
-          <button type="submit" onClick={submit}>
-            Submit
-          </button>
+          <button type="submit">Submit</button>
         </div>
       </form>
     </>
@@ -45,7 +43,7 @@ function Post({ submit, close, ref }) {
 function Update({ submit, close, ref }) {
   return (
     <>
-      <form ref={ref} noValidate={true}>
+      <form ref={ref} onSubmit={submit} noValidate={true}>
         <legend>Update Comment</legend>
 
         <div className={styles.group}>
@@ -62,9 +60,7 @@ function Update({ submit, close, ref }) {
           <button type="button" onClick={close}>
             Cancel
           </button>
-          <button type="submit" onClick={submit}>
-            Submit
-          </button>
+          <button type="submit">Submit</button>
         </div>
       </form>
     </>
@@ -74,7 +70,7 @@ function Update({ submit, close, ref }) {
 function Signup({ submit, close, ref }) {
   return (
     <>
-      <form ref={ref} noValidate={true}>
+      <form ref={ref} onSubmit={submit} noValidate={true}>
         <legend>Enter Information Below</legend>
 
         <div className={styles.group}>
@@ -96,9 +92,7 @@ function Signup({ submit, close, ref }) {
           <button type="button" onClick={close}>
             Cancel
           </button>
-          <button type="submit" onClick={submit}>
-            Submit
-          </button>
+          <button type="submit">Submit</button>
         </div>
       </form>
     </>
@@ -108,7 +102,7 @@ function Signup({ submit, close, ref }) {
 function Login({ submit, close, ref }) {
   return (
     <>
-      <form ref={ref} noValidate={true}>
+      <form ref={ref} onSubmit={submit} noValidate={true}>
         <legend>Enter Information Below</legend>
 
         <div className={styles.group}>
@@ -125,9 +119,7 @@ function Login({ submit, close, ref }) {
           <button type="button" onClick={close}>
             Cancel
           </button>
-          <button type="submit" onClick={submit}>
-            Submit
-          </button>
+          <button type="submit">Submit</button>
         </div>
       </form>
     </>
