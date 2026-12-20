@@ -4,7 +4,7 @@ import { Modal } from "../Modal/Modal.jsx";
 import { Card } from "../Card/Card.jsx";
 
 export function Home() {
-  const [posts] = useOutletContext();
+  const { posts } = useOutletContext();
 
   return (
     <>

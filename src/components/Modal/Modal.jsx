@@ -10,7 +10,7 @@ import { Form } from "../Form/Form.jsx";
 
 export function Modal({ commentId, label, type, action }) {
   const [errors, setErrors] = useState(null);
-  const [jwt] = useOutletContext();
+  const { jwt } = useOutletContext();
   const { postId } = useParams();
 
   // Create a reference to the dialog in the DOM
