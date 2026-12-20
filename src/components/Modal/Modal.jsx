@@ -10,6 +10,7 @@ import { Form } from "../Form/Form.jsx";
 
 export function Modal({ commentId, label, type, action }) {
   const [errors, setErrors] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
   const { jwt } = useOutletContext();
   const { postId } = useParams();
 
@@ -70,11 +71,17 @@ export function Modal({ commentId, label, type, action }) {
 
     // Safely open the dialog if it is defined
     dialogRef.current?.showModal();
+
+    // Set to true if false
+    if (!isOpen) setIsOpen(true);
   };
 
   const closeDialog = () => {
     // safely close the dialog if it is defined
     dialogRef.current?.close();
+
+    // Set to false if true
+    if (isOpen) setIsOpen(false);
   };
 
   const handleSubmit = async (e) => {
@@ -88,6 +95,9 @@ export function Modal({ commentId, label, type, action }) {
       // Safely reset form and close dialog
       formRef.current?.reset();
       dialogRef.current?.close();
+
+      // Set false if true
+      if (isOpen) setIsOpen(false);
     }
   };
 
