@@ -13,12 +13,12 @@ export default class BlogAPI {
         return { errors };
       }
 
-      const posts = await response.json();
+      const data = await response.json();
 
-      if (posts.message) return { message: posts.message };
+      if (data.message) return { message: data.message };
 
       // Filter response
-      return posts.map(({ id, title, date }) => ({
+      return data.posts.map(({ id, title, date }) => ({
         id,
         title,
         date,
@@ -42,9 +42,10 @@ export default class BlogAPI {
         return { errors };
       }
 
+      const data = await response.json();
+
       // Filter single post object
-      const { id, author, date, title, content, comments } =
-        await response.json();
+      const { id, author, date, title, content, comments } = data.post;
       return { id, author, date, title, content, comments };
     } catch (err) {
       throw new Error("Failed to fetch posts", { cause: err });
@@ -70,7 +71,9 @@ export default class BlogAPI {
         return { errors };
       }
 
-      const { username, posts, comments } = await response.json();
+      const data = response.json();
+
+      const { username, posts, comments } = data.user;
       return { username, posts, comments };
     } catch (err) {
       throw new Error("Failed to fetch user", { cause: err });
