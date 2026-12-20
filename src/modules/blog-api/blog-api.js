@@ -13,8 +13,11 @@ export default class BlogAPI {
         return { errors };
       }
 
-      // Filter response
       const posts = await response.json();
+
+      if (posts.message) return { message: posts.message };
+
+      // Filter response
       return posts.map(({ id, title, date }) => ({
         id,
         title,
