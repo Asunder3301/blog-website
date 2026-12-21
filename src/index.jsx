@@ -12,6 +12,10 @@ const router = createBrowserRouter(routes);
 
 createRoot(container).render(
   <StrictMode>
+    <header>
+        <h1>My Blog</h1>
+    </header>
+
     <RouterProvider router={router} />
   </StrictMode>
 );

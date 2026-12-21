@@ -53,10 +53,6 @@ export const App = () => {
 
   return (
     <>
-      <div className={styles.header}>
-        <h1>My Blog</h1>
-      </div>
-
       <main className={styles.main}>
         <Outlet context={{ posts, jwt }} />
       </main>
