@@ -23,16 +23,18 @@ describe("Blog API | Get All Post", () => {
   successful_response.forEach((res, index) => {
     test(`Return ${res.id} filtered data`, async () => {
       // Mock successful blog_api response
-      const mockResponse = [
-        { id: 1, author: "Sprinkles", title: "Peaches", date: "01-20-2001" },
-        {
-          id: 2,
-          author: "Asunder",
-          title: "web development",
-          date: "02-12-2001",
-        },
-        { id: 3, author: "JohnDoe123", title: "Circles", date: "04-17-2001" },
-      ];
+      const mockResponse = {
+        posts: [
+          { id: 1, author: "Sprinkles", title: "Peaches", date: "01-20-2001" },
+          {
+            id: 2,
+            author: "Asunder",
+            title: "web development",
+            date: "02-12-2001",
+          },
+          { id: 3, author: "JohnDoe123", title: "Circles", date: "04-17-2001" },
+        ]
+      }
 
       // Config fetch to respond with mock response
       global.fetch.mockResolvedValueOnce({
@@ -117,21 +119,23 @@ describe("Blog API | Get A Post", () => {
   test("Successful response", async () => {
     // Mock successful blog_api response
     const mockResponse = {
-      id: 1,
-      author: "Sprinkles",
-      authorId: 3,
-      date: "03-23-2005",
-      title: "Oranges",
-      content: "I realy live oranges and other citrus fruits",
-      comments: [
-        {
+        post: {
           id: 1,
-          author: "Asunder",
-          date: "01-28-2002",
-          content: "I really like oranges too",
-        },
-      ],
-    };
+          author: "Sprinkles",
+          authorId: 3,
+          date: "03-23-2005",
+          title: "Oranges",
+          content: "I realy live oranges and other citrus fruits",
+          comments: [
+            {
+              id: 1,
+              author: "Asunder",
+              date: "01-28-2002",
+              content: "I really like oranges too",
+            },
+          ],
+      }
+    }
 
     // Config fetch to respond with mock response
     global.fetch.mockResolvedValueOnce({
@@ -491,13 +495,15 @@ describe("Blog API | User Info", () => {
   test("Successful response", async () => {
     // Mock successful response
     const mockResponse = {
-      id: 1,
-      username: "JohnDoe123",
-      password: "1234",
-      author: false,
-      posts: [],
-      comments: [],
-    };
+      user: {
+        id: 1,
+        username: "JohnDoe123",
+        password: "1234",
+        author: false,
+        posts: [],
+        comments: [],
+      }
+    }
 
     // Config fetch to respond with mock response
     global.fetch.mockResolvedValueOnce({
