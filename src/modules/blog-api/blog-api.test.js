@@ -49,8 +49,9 @@ describe("Blog API | Get All Post", () => {
 
       // Verify fetch was called with the correct URL
       expect(global.fetch).toHaveBeenCalledWith(
-        "https://blog-api-nbd8.onrender.com/api/post", {
-          cache: "no-store"
+        "https://blog-api-nbd8.onrender.com/api/post",
+        {
+          cache: "no-store",
         }
       );
     });
@@ -74,8 +75,9 @@ describe("Blog API | Get All Post", () => {
 
     // Verify fetch was called with the correct URL
     expect(global.fetch).toHaveBeenCalledWith(
-      "https://blog-api-nbd8.onrender.com/api/post", {
-        cache: "no-store"
+      "https://blog-api-nbd8.onrender.com/api/post",
+      {
+        cache: "no-store",
       }
     );
   });
@@ -143,8 +145,9 @@ describe("Blog API | Get A Post", () => {
 
     // Verify fetch was called with the correct URL and options
     expect(global.fetch).toHaveBeenCalledWith(
-      `https://blog-api-nbd8.onrender.com/api/post/${postId}`, {
-        cache: "no-store"
+      `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
+      {
+        cache: "no-store",
       }
     );
   });
@@ -168,8 +171,9 @@ describe("Blog API | Get A Post", () => {
 
     // Verify fetch was called with the correct URL and options
     expect(global.fetch).toHaveBeenCalledWith(
-      `https://blog-api-nbd8.onrender.com/api/post/${postId}`, {
-        cache: "no-store"
+      `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
+      {
+        cache: "no-store",
       }
     );
   });

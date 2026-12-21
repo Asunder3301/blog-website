@@ -2,8 +2,9 @@ export default class BlogAPI {
   static async getAllPosts() {
     try {
       const response = await fetch(
-        "https://blog-api-nbd8.onrender.com/api/post", {
-          cache: "no-store"
+        "https://blog-api-nbd8.onrender.com/api/post",
+        {
+          cache: "no-store",
         }
       );
 
@@ -31,8 +32,9 @@ export default class BlogAPI {
   static async getPost(postId) {
     try {
       const response = await fetch(
-        `https://blog-api-nbd8.onrender.com/api/post/${postId}`, {
-          cache: "no-store"
+        `https://blog-api-nbd8.onrender.com/api/post/${postId}`,
+        {
+          cache: "no-store",
         }
       );
 
