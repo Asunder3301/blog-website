@@ -73,8 +73,8 @@ export default class BlogAPI {
         return { errors };
       }
 
-      const data = response.json();
-
+      const data = await response.json();
+      
       const { username, posts, comments } = data.user;
       return { username, posts, comments };
     } catch (err) {
