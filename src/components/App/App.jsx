@@ -12,8 +12,13 @@ function getExpDate(jwt) {
   // Decode middle part
   const payload = JSON.parse(atob(base64));
 
-  // Return experation date in milliseconds
+  // Return expiration date in milliseconds
   return payload.exp ? new Date(payload.exp * 1000) : null;
+}
+
+function isExpired(expDate) {
+  // Check if current date is greater than expiration date
+  return Date.now() >= expDate ? true : false;
 }
 
 export const App = () => {
