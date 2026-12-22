@@ -1,7 +1,8 @@
 import styles from "./Card.module.css";
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import { Comment } from "../Comment/Comment.jsx";
+import { Modal } from "../Modal/Modal.jsx";
 
 function parseJwt(jwt){
     // Split token and return middle
@@ -19,6 +20,20 @@ function parseJwt(jwt){
 }
 
 export function Card({ type, id, title, date, author, content, comments }) {
+  const [user, setUser] = useState(undefined);
+  const { jwt } = useOutletContext();
+
+  useEffect(() => {
+    const getUser = async (jwt) => {
+    const claims = parseJwt(jwt);
+    const { sub, username, author } = claims;
+
+    setUser({ sub, username, author });
+    }
+
+    if (jwt || jwt !== undefined) getUser(jwt);
+  })
+
   return (
     <>
       {type === "half" ? (
@@ -52,6 +67,11 @@ export function Card({ type, id, title, date, author, content, comments }) {
                 content={comment.content}
               />
             ))}
+            <Modal
+              label="Add Comment"
+              type="post_comment"
+              action={{ type: "post_comment" }}
+            />
             ;
           </div>
         </div>
