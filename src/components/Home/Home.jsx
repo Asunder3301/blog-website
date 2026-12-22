@@ -12,7 +12,7 @@ export function Home() {
         <div className={styles.user}>
           <Modal label="Sign Up" type="signup" action={{ type: "signup" }} />
           <Modal label="Log In" type="login" action={{ type: "login" }} />
-      </div>
+        </div>
       ) : null}
 
       <div className={styles.list}>
