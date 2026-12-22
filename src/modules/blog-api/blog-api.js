@@ -75,8 +75,8 @@ export default class BlogAPI {
 
       const data = await response.json();
 
-      const { username } = data.user;
-      return { username };
+      const { username, author } = data.user;
+      return { username, author };
     } catch (err) {
       throw new Error("Failed to fetch user", { cause: err });
     }
