@@ -1,5 +1,4 @@
 import styles from "./Comment.module.css";
-import BlogAPI from "../../modules/blog-api/blog-api.js";
 import { Modal } from "../Modal/Modal.jsx";
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
@@ -12,7 +11,7 @@ function parseJwt(jwt){
   const jsonPayload = decodeURIComponent(
     atob(base64)
     .split('')
-    .map((c) => "%" + ("00" + c.charAt(0).toString(16)).xlice(-2))
+    .map((c) => "%" + ("00" + c.charAt(0).toString(16)).slice(-2))
     .json("")
   );
 
@@ -29,9 +28,9 @@ export function Comment({ id, author, date, content }) {
       if (!jwt || jwt === null) return;
 
       const claims = parseJwt(jwt);
-      const { id, username, author } = claims;
+      const { sub, username, author } = claims;
 
-      setUser({ id, username, author });
+      setUser({ sub, username, author });
     };
 
     getUser();
