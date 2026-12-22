@@ -37,6 +37,11 @@ export const App = () => {
 
       if (jwt.errors) return;
 
+      const expDate = getExpDate(jwt);
+      const isExp = isExpired(expDate);
+
+      if (isExp) return //TODO: Remove jwt stored in local storage
+
       setJwt(jwt);
     };
 
