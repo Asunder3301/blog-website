@@ -16,7 +16,7 @@ export function Comment({ id, author, date, content }) {
       const user = await BlogAPI.getUser(jwt);
 
       setUser(user);
-    }
+    };
 
     getUser();
   }, []);
@@ -37,12 +37,14 @@ export function Comment({ id, author, date, content }) {
           <p className={styles.content}>{content}</p>
         </div>
 
-        <Modal
-          commentId={id}
-          label="Edit Comment"
-          type="update_comment"
-          action={{ type: "update_comment" }}
-        />
+        {user.author === true ? (
+          <Modal
+            commentId={id}
+            label="Edit Comment"
+            type="update_comment"
+            action={{ type: "update_comment" }}
+          />
+        ) : null}
       </div>
     </>
   );
