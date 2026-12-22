@@ -28,9 +28,10 @@ export function Comment({ id, author, date, content }) {
       // Catch non-users
       if (!jwt || jwt === null) return;
 
-      const user = await BlogAPI.getUser(jwt);
+      const claims = parseJwt(jwt);
+      const { id, username, author } = claims;
 
-      setUser(user);
+      setUser({ id, username, author });
     };
 
     getUser();
@@ -51,13 +52,6 @@ export function Comment({ id, author, date, content }) {
         <div className={styles.body}>
           <p className={styles.content}>{content}</p>
         </div>
-
-        {user ? (
-          <Modal
-            commentId={id}
-            label={}
-          />
-        )}
 
         {user.author === true ? (
           <Modal
