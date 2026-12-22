@@ -1,4 +1,5 @@
 import styles from "./Card.module.css";
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { Comment } from "../Comment/Comment.jsx";
 
