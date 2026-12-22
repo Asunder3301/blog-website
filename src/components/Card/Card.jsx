@@ -62,16 +62,19 @@ export function Card({ type, id, title, date, author, content, comments }) {
             {comments.map((comment) => (
               <Comment
                 key={comment.id}
+                user={user}
                 author={comment.author}
                 date={comment.date}
                 content={comment.content}
               />
             ))}
-            <Modal
-              label="Add Comment"
-              type="post_comment"
-              action={{ type: "post_comment" }}
+            {user || user !== undefined ? (
+              <Modal
+                label="Add Comment"
+                type="post_comment"
+                action={{ type: "post_comment" }}
             />
+            ) : null}
             ;
           </div>
         </div>
