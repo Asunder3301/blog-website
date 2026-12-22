@@ -35,6 +35,9 @@ export const App = () => {
     const getJwt = async () => {
       const jwt = LocalStorage.getFromLocal("jwt");
 
+      // Catch non-existent keys
+      if (!jwt || jwt === null) return;
+
       if (jwt.errors) return;
 
       const expDate = getExpDate(jwt);
