@@ -4,6 +4,18 @@ import LocalStorage from "../../modules/storage/local-storage.js";
 import { Outlet } from "react-router";
 import { useState, useEffect } from "react";
 
+function getExpDate(jwt) {
+  // Split token and return middle
+  const baseUrl = jwt.split(".")[1];
+  // Replace base64url characters
+  const base64 = baseUrl.replace(/-/g, "+").replace(/_/g, "/");
+  // Decode middle part
+  const payload = JSON.parse(atob(base64));
+
+  // Return experation date in milliseconds
+  return payload.exp ? new Date(payload.exp * 1000) : null;
+}
+
 export const App = () => {
   const [posts, setPosts] = useState(undefined);
   const [jwt, setJwt] = useState(undefined);
