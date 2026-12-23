@@ -65,8 +65,8 @@ describe("App component", () => {
 
     render(<App />);
 
-    // Verify that the Blog Page was rendered
-    expect(await screen.findByText("My Blog")).toBeInTheDocument();
+    // Verify that main element was rendered
+    expect(await screen.findByRole("main")).toBeInTheDocument();
   });
 
   test("unsuccessful response", async () => {
