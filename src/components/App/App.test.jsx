@@ -31,9 +31,7 @@ jest.unstable_mockModule("../../modules/storage/local-storage.js", () => ({
 
 // Config isExpired to use mock response
 jest.unstable_mockModule("../../modules/helpers/is-experied.js", () => ({
-  default: {
-    isExpired: mockIsExpired,
-  },
+  default: mockIsExpired
 }));
 
 const { App } = await import("./App.jsx");
@@ -54,11 +52,16 @@ describe("App component", () => {
 
     const mockJwt = "1234";
 
+    const mockExp = false;
+
     // Config BlogAPI to respond with mock
     mockGetAllPosts.mockResolvedValue(mockResult);
 
     // Config LocalStorage to response with mock
     mockGetFromLocal.mockResolvedValue(mockJwt);
+
+    // Config isExpired to respond with mock
+    mockIsExpired.mockResolvedValue(mockExp);
 
     render(<App />);
 
@@ -71,11 +74,16 @@ describe("App component", () => {
 
     const mockError = { errors: ["Storage not avaliable"] };
 
+    const mockExp = false;
+
     // Config BlogAPI to respond with mock
     mockGetAllPosts.mockResolvedValue(mockResult);
 
     // Config LocalStorage to respond with mock
     mockGetFromLocal.mockResolvedValue(mockError);
+
+    // Config isExpired to respond with mock
+    mockIsExpired.mockResolvedValue(mockExp);
 
     render(<App />);
 
