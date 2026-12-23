@@ -30,7 +30,7 @@ jest.unstable_mockModule("../../modules/storage/local-storage.js", () => ({
 }));
 
 // Config isExpired to use mock response
-jest.unstable_mockModule("../../modules/storage/local-storage.js", () => ({
+jest.unstable_mockModule("../../modules/helpers/is-experied.js", () => ({
   default: {
     isExpired: mockIsExpired,
   },
