@@ -36,7 +36,7 @@ export const App = () => {
       const jwt = LocalStorage.getFromLocal("jwt");
 
       // Catch non-existent keys
-      if (!jwt || jwt === null) return;
+      if (!jwt) return;
 
       if (jwt.errors) return;
 
