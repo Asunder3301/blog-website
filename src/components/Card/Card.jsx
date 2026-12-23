@@ -31,7 +31,8 @@ export function Card({ type, id, title, date, author, content, comments }) {
       setUser({ sub, username, author });
     };
 
-    if (jwt || jwt !== undefined) getUser(jwt);
+    if (!jwt) return;
+    getUser(jwt);
   });
 
   return (
