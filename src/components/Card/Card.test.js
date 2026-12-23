@@ -4,6 +4,8 @@ import { MemoryRouter } from "react-router";
 
 const jwt = "1234";
 
+const mockedParseData = jest.fn();
+
 jest.unstable_mockModule("../Comment/Comment.jsx", () => ({
   Comment: ({ id, author, date, content }) => (
     <div key={id}>
@@ -19,10 +21,24 @@ jest.unstable_mockModule("react-router", () => ({
   useOutletContext: () => jwt,
 }));
 
+jest.unstable_mockModule("../../modules/helpers/parse-jwt.js", () => ({
+  default: {
+    parseJwt: mockedParseData,
+  },
+}));
+
 const { Card } = await import("./Card.jsx");
 
 describe("Card Component | Half Card", () => {
+  beforeEach(() => {
+    mockedParseData.mockClear();
+  });
+
   test("Render card with title, and date", () => {
+    // Config parseData to respond with mock
+    const mockResponse = { sub: "1", username: "JohnDoe", author: true };
+    mockedParseData.mockResolvedValue(mockResponse);
+
     render(
       <MemoryRouter>
         <Card
@@ -45,7 +61,15 @@ describe("Card Component | Half Card", () => {
 });
 
 describe("Card Component | Full Card", () => {
+  beforeEach(() => {
+    mockedParseData.mockClear();
+  });
+
   test("Render card with title, author, date, content", () => {
+    // Config parseData to respond with mock
+    const mockResponse = { sub: "1", username: "JohnDoe", author: true };
+    mockedParseData.mockResolvedValue(mockResponse);
+
     render(
       <Card
         type="full"
