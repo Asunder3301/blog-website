@@ -2,6 +2,8 @@ import { jest } from "@jest/globals";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 
+const jwt = "1234";
+
 jest.unstable_mockModule("../Comment/Comment.jsx", () => ({
   Comment: ({ id, author, date, content }) => (
     <div key={id}>
@@ -10,6 +12,11 @@ jest.unstable_mockModule("../Comment/Comment.jsx", () => ({
       <div>{content}</div>
     </div>
   ),
+}));
+
+// Mock Outlet Context value
+jest.unstable_mockModule("react-router", () => ({
+  useOutletContext: () => jwt,
 }));
 
 const { Card } = await import("./Card.jsx");
