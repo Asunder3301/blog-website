@@ -17,6 +17,7 @@ describe("Comment Component", () => {
     render(
       <Comment
         id={1}
+        user={{ sub: "1", username: "JohnDoe", author: true }}
         author="JohnDoe123"
         date="01-12-2001"
         content="This is a comment on a post."
