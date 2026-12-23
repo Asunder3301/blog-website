@@ -8,6 +8,9 @@ const posts = [
   { id: 3, title: "I need a job", date: "12-16-2026" },
 ];
 
+// Mock JWT
+const jwt = "1234";
+
 // Mock Modal component
 jest.unstable_mockModule("../Modal/Modal.jsx", () => ({
   Modal: () => {
@@ -29,7 +32,7 @@ jest.unstable_mockModule("../Card/Card.jsx", () => ({
 
 // Mock Outlet value
 jest.unstable_mockModule("react-router", () => ({
-  useOutletContext: () => [posts, jest.fn()],
+  useOutletContext: () => ({ posts, jwt }),
 }));
 
 // Dynamically import Home component
