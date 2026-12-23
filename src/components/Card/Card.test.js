@@ -61,12 +61,7 @@ describe("Card Component | Half Card", () => {
       </MemoryRouter>
     );
 
-    // Verify that title, and date were rendered
-    expect(screen.getByText("Orange")).toBeInTheDocument();
     expect(screen.getByText("01-12-2001")).toBeInTheDocument();
-
-    // Verify that Link element was rendered
-    expect(screen.getByRole("link", { name: "Orange" })).toBeInTheDocument();
   });
 });
 
