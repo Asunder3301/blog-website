@@ -17,9 +17,12 @@ jest.unstable_mockModule("../Comment/Comment.jsx", () => ({
 }));
 
 // Mock Outlet Context value
-jest.unstable_mockModule("react-router", () => ({
-  useOutletContext: () => jwt,
-}));
+jest.unstable_mockModule("react-router", () => {
+  return {
+    useParams: () => ({ id: "123" }),
+    useOutletContext: () => jwt,
+  };
+});
 
 jest.unstable_mockModule("../../modules/helpers/parse-jwt.js", () => ({
   default: {
