@@ -1,6 +1,7 @@
 import styles from "./App.module.css";
 import BlogAPI from "../../modules/blog-api/blog-api.js";
 import LocalStorage from "../../modules/storage/local-storage.js";
+import isExpired from "../../modules/helpers/is-experied.js";
 import { Outlet } from "react-router";
 import { useState, useEffect } from "react";
 
@@ -23,8 +24,7 @@ export const App = () => {
 
       if (jwt.errors) return;
 
-      // const expDate = getExpDate(jwt);
-      // const isExp = isExpired(expDate);
+      const isExp = isExpired(jwt);
 
       if (isExp) return; //TODO: Remove jwt stored in local storage
 
