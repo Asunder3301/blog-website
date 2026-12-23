@@ -10,7 +10,11 @@ function getExpDate(jwt) {
   return payload.exp ? new Date(payload.exp * 1000) : null;
 }
 
-function isExpired(expDate) {
+export default function isExpired(jwt) {
+  const expDate = getExpDate(jwt);
+
+  if (!expDate) return;
+
   // Check if current date is greater than expiration date
   return Date.now() >= expDate ? true : false;
 }
