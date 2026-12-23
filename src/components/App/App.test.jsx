@@ -7,6 +7,9 @@ const mockGetAllPosts = jest.fn();
 // Mocked LocalStorage method
 const mockGetFromLocal = jest.fn();
 
+// Mocked isExpired function
+const mockIsExpired = jest.fn();
+
 // Mock Outlet component
 jest.unstable_mockModule("react-router", () => ({
   Outlet: () => <div></div>,
@@ -26,6 +29,13 @@ jest.unstable_mockModule("../../modules/storage/local-storage.js", () => ({
   },
 }));
 
+// Config isExpired to use mock response
+jest.unstable_mockModule("../../modules/storage/local-storage.js", () => ({
+  default: {
+    isExpired: mockIsExpired,
+  },
+}));
+
 const { App } = await import("./App.jsx");
 
 describe("App component", () => {
@@ -33,6 +43,7 @@ describe("App component", () => {
     // Reset calls
     mockGetAllPosts.mockClear();
     mockGetFromLocal.mockClear();
+    mockIsExpired.mockClear();
   });
 
   test("Successful response", async () => {
