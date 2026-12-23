@@ -1,23 +1,9 @@
 import styles from "./Card.module.css";
+import parseJwt from "../../modules/helpers/parse-jwt.js";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
 import { Comment } from "../Comment/Comment.jsx";
 import { Modal } from "../Modal/Modal.jsx";
-
-function parseJwt(jwt) {
-  // Split token and return middle
-  const baseUrl = jwt.split(".")[1];
-  // Replace base64url characters
-  const base64 = baseUrl.replace(/-/g, "+").replace(/_/g, "/");
-  const jsonPayload = decodeURIComponent(
-    atob(base64)
-      .split("")
-      .map((c) => "%" + ("00" + c.charAt(0).toString(16)).slice(-2))
-      .json("")
-  );
-
-  return JSON.parse(jsonPayload);
-}
 
 export function Card({ type, id, title, date, author, content, comments }) {
   const [user, setUser] = useState(undefined);
