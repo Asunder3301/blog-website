@@ -8,7 +8,7 @@ export function Home() {
 
   return (
     <>
-      {!jwt || jwt === "" ? (
+      {!jwt ? (
         <div className={styles.user}>
           <Modal label="Sign Up" type="signup" action={{ type: "signup" }} />
           <Modal label="Log In" type="login" action={{ type: "login" }} />
