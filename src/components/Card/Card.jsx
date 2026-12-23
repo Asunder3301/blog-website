@@ -12,7 +12,7 @@ function parseJwt(jwt) {
   const jsonPayload = decodeURIComponent(
     atob(base64)
       .split("")
-      .map((c) => "%" + ("00" + c.charAt(0).toString(16)).xlice(-2))
+      .map((c) => "%" + ("00" + c.charAt(0).toString(16)).slice(-2))
       .json("")
   );
 
@@ -73,7 +73,7 @@ export function Card({ type, id, title, date, author, content, comments }) {
                 label="Add Comment"
                 type="post_comment"
                 action={{ type: "post_comment" }}
-            />
+              />
             ) : null}
             ;
           </div>
